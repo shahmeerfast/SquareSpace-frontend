@@ -1,0 +1,151 @@
+.admin-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 24px;
+}
+
+.page-header {
+    background: white;
+    border-radius: 16px;
+    padding: 24px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.back-link {
+    display: inline-block;
+    color: #667eea;
+    text-decoration: none;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.page-header h1 {
+    color: #333;
+    font-size: 1.75rem;
+    margin-bottom: 4px;
+}
+
+.page-header p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.loading-container {
+    text-align: center;
+    padding: 48px;
+    color: white;
+}
+
+.error-message {
+    background: #fee;
+    color: #c33;
+    padding: 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+.content {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.stats-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-box {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    flex: 1;
+}
+
+.stat-box h3 {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    margin-bottom: 8px;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 48px;
+    color: #999;
+    font-size: 1.1rem;
+}
+
+.photos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.photo-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.photo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #f5f5f5;
+}
+
+.photo-info {
+    padding: 12px;
+}
+
+.photo-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.photo-date {
+    color: #999;
+    font-size: 0.8rem;
+}
+.table-container { overflow-x: auto; }
+.orders-table { width: 100%; border-collapse: collapse; }
+.orders-table th { background: #f5f5f5; padding: 12px; text-align: left; font-weight: 600; color: #333; border-bottom: 2px solid #e0e0e0; }
+.orders-table td { padding: 12px; border-bottom: 1px solid #f0f0f0; color: #666; }
+.orders-table tbody tr:hover { background: #fafafa; }
+.magazines-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.magazine-card { border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; background: white; }
+.magazine-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); }
+.magazine-card img { width: 100%; height: 300px; object-fit: cover; background: #f5f5f5; }
+.magazine-info { padding: 16px; }
+.magazine-info h3 { color: #333; font-size: 1.1rem; margin-bottom: 8px; }
+.magazine-info p { color: #666; font-size: 0.9rem; margin-bottom: 12px; line-height: 1.4; }
+.magazine-meta { display: flex; flex-direction: column; gap: 8px; }
+.meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
+.meta-label { color: #999; font-weight: 500; }
+.meta-value { color: #333; font-weight: 600; }
+.view-flipbook-btn { display: inline-block; margin-top: 8px; padding: 8px 16px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; text-decoration: none; border-radius: 6px; font-size: 0.85rem; font-weight: 600; text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
+.view-flipbook-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }

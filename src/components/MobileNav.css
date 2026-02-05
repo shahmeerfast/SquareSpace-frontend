@@ -1,0 +1,101 @@
+.mobile-nav-container {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+}
+
+.bubbled-nav {
+  display: flex;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 14px 18px;
+  border-radius: 50px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.nav-bubble {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: white;
+  transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.nav-bubble::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.3;
+  transform: scale(1.5);
+  transition: all 0.35s;
+}
+
+.nav-bubble:hover::before,
+.nav-bubble.active::before {
+  transform: scale(1.8);
+  opacity: 0.5;
+}
+
+.nav-bubble:hover {
+  transform: translateY(-10px) scale(1.08);
+}
+
+.nav-bubble.active {
+  transform: translateY(-14px) scale(1.12);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+.nav-icon {
+  font-size: 1.4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.nav-bubble:hover .nav-tooltip {
+  opacity: 1;
+}
+
+.nav-bubble-home { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+.nav-bubble-magazines { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+.nav-bubble-photos { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+.nav-bubble-cart { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+.nav-bubble-orders { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+.nav-bubble-contact { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+
+@media (max-width: 480px) {
+  .bubbled-nav { gap: 8px; padding: 12px 14px; }
+  .nav-bubble { width: 44px; height: 44px; }
+  .nav-icon { font-size: 1.2rem; }
+}
+
+@media (min-width: 769px) {
+  .mobile-nav-container { display: none; }
+}
