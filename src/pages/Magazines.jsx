@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react';
-import { flipbookApi } from '../services/api';
+import { flipbookApi, cartApi } from '../services/api';
+import { getSessionId } from '../utils/session';
 import './Magazines.css';
 
 export default function Magazines() {
     const [magazines, setMagazines] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [addingToCart, setAddingToCart] = useState(false);
+    const sessionId = getSessionId();
 
     useEffect(() => {
         loadMagazines();
@@ -25,6 +28,28 @@ export default function Magazines() {
             console.error(err);
         }
         setLoading(false);
+    }
+
+    async function handleAddToCart(magazineId, isDigital) {
+        setAddingToCart(true);
+        try {
+            const result = await cartApi.addItem({
+                sessionId,
+                productType: 'magazine',
+                productId: magazineId,
+                quantity: 1,
+                isDigital
+            });
+            if (result.ok) {
+                alert(`Added ${isDigital ? 'Digital' : 'Print Bundle'} to cart!`);
+            } else {
+                alert('Failed to add to cart: ' + (result.data?.error || 'Unknown error'));
+            }
+        } catch (err) {
+            console.error('Add to cart error:', err);
+            alert('An error occurred while adding to cart');
+        }
+        setAddingToCart(false);
     }
 
     return (
@@ -54,18 +79,42 @@ export default function Magazines() {
                         {magazines.map((mag) => (
                             <div key={mag.id || mag._id} className="mag-card">
                                 <div className="mag-cover">
-                                    {mag.links?.thumbnail ? (
-                                        <img src={mag.links.thumbnail} alt={mag.title} />
+                                    {mag.coverImage ? (
+                                        <img src={mag.coverImage} alt={mag.title} />
                                     ) : (
                                         <div className="no-cover">No Cover</div>
                                     )}
                                 </div>
                                 <div className="mag-content">
                                     <h3>{mag.title}</h3>
-                                    <p className="mag-desc">{mag.description || 'Exclusive digital edition'}</p>
-                                    <div className="mag-footer">
-                                        <span className="mag-price">$12.99</span>
-                                        <button className="buy-btn">Add to Cart</button>
+                                    <p className="mag-desc">{mag.description || 'Exclusive culture deep-dives and digital features.'}</p>
+
+                                    <div className="mag-options">
+                                        <div className="option-row">
+                                            <div className="option-info">
+                                                <span className="option-label">Digital Version</span>
+                                                <span className="option-price">${mag.digitalPrice || '2.99'}</span>
+                                            </div>
+                                            <button
+                                                className="buy-btn digital"
+                                                onClick={() => handleAddToCart(mag._id, true)}
+                                            >
+                                                Add Digital
+                                            </button>
+                                        </div>
+
+                                        <div className="option-row">
+                                            <div className="option-info">
+                                                <span className="option-label">Print + Digital Bundle</span>
+                                                <span className="option-price">${mag.printPrice || '14.99'}</span>
+                                            </div>
+                                            <button
+                                                className="buy-btn print"
+                                                onClick={() => handleAddToCart(mag._id, false)}
+                                            >
+                                                Add Bundle
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

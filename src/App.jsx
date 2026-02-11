@@ -9,6 +9,8 @@ import AdminOrders from './pages/AdminOrders';
 import AdminMagazines from './pages/AdminMagazines';
 import Photos from './pages/Photos';
 import Magazines from './pages/Magazines';
+import Cart from './pages/Cart';
+import Shipping from './pages/Shipping';
 import Placeholder from './pages/Placeholder';
 import './App.css';
 
@@ -52,7 +54,8 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/magazines" element={<Magazines />} />
         <Route path="/photos" element={<Photos />} />
-        <Route path="/cart" element={<Placeholder page="cart" />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/shipping" element={<Shipping />} />
         <Route path="/orders" element={<Placeholder page="orders" />} />
         <Route path="/contact" element={<Placeholder page="contact" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
